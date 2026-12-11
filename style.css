@@ -1,0 +1,763 @@
+:root {
+  color-scheme: dark;
+  --yellow: #ffe500;
+  --yellow-dark: #d8c200;
+  --bg: #080808;
+  --panel: #151515;
+  --panel-light: #202020;
+  --text: #f7f7f7;
+  --muted: #999;
+  --border: #303030;
+  --green: #65e6a4;
+  --red: #ff6969;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px 16px;
+  background:
+    radial-gradient(ellipse at 50% -15%, #393000 0, transparent 42%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, "Noto Sans JP", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.app-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--yellow);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+
+h1 span {
+  color: var(--yellow);
+}
+
+.today-label {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+.tab-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 7px;
+  padding: 7px;
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #111;
+}
+
+.tab-button {
+  min-height: 43px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #aaa;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.tab-button:hover {
+  color: white;
+  background: #292929;
+}
+
+.tab-button.active {
+  color: #111;
+  background: var(--yellow);
+  box-shadow: 0 3px 18px #ffe50035;
+}
+
+.tab-panel {
+  display: none;
+  animation: panel-in .28s ease both;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.tab-panel[hidden] {
+  display: none !important;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-card,
+.progress-card {
+  padding: 22px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #191919, #111);
+  box-shadow: 0 12px 30px #0004;
+}
+
+.progress-card {
+  position: relative;
+  overflow: hidden;
+  border-color: #645900;
+  background:
+    radial-gradient(circle at 95% 0%, #ffe50020, transparent 35%),
+    linear-gradient(135deg, #24200b, #141414 70%);
+}
+
+.progress-top,
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.progress-number {
+  color: var(--yellow);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 22px #ffe50055;
+}
+
+.progress-number small {
+  margin-left: 3px;
+  font-size: 18px;
+}
+
+.progress-track {
+  height: 17px;
+  overflow: hidden;
+  margin-top: 22px;
+  border: 1px solid #ffffff18;
+  border-radius: 20px;
+  background: #080808;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ff9d00, #ffe500, #fff7a1);
+  box-shadow: 0 0 16px #ffe500aa;
+  transition: width .65s cubic-bezier(.2, .8, .2, 1);
+}
+
+.progress-caption {
+  min-height: 18px;
+  margin: 12px 0;
+  color: #ddd;
+  font-size: 12px;
+}
+
+.progress-stats {
+  display: flex;
+  gap: 22px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.progress-stats strong {
+  margin-left: 5px;
+  color: white;
+  font-size: 15px;
+}
+
+.todo-form {
+  display: grid;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.todo-form label,
+.form-bottom label {
+  color: #bbb;
+  font-size: 12px;
+}
+
+.todo-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #414141;
+  border-radius: 9px;
+  outline: none;
+  background: #090909;
+  color: white;
+}
+
+.todo-form input:focus {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px #ffe50020;
+}
+
+.form-bottom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-bottom input {
+  flex: 1;
+  min-width: 140px;
+  padding: 10px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 42px;
+  padding: 10px 17px;
+  border: 1px solid var(--yellow);
+  border-radius: 9px;
+  font-weight: 800;
+  transition: transform .15s, filter .15s, opacity .15s;
+}
+
+.primary-button {
+  background: var(--yellow);
+  color: #111;
+}
+
+.secondary-button {
+  background: #242424;
+  color: white;
+  border-color: #555;
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .4;
+  transform: none;
+}
+
+.count-pill {
+  padding: 6px 10px;
+  border: 1px solid #514900;
+  border-radius: 20px;
+  background: #282300;
+  color: var(--yellow);
+  font-size: 12px;
+}
+
+.todo-list,
+.calendar-todos {
+  display: grid;
+  gap: 9px;
+  padding: 0;
+  margin: 18px 0 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid #303030;
+  border-radius: 10px;
+  background: #101010;
+  animation: panel-in .2s ease both;
+}
+
+.todo-item input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.todo-date {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.todo-date.overdue {
+  color: var(--red);
+}
+
+.completed .todo-text {
+  color: #777;
+  text-decoration: line-through;
+}
+
+.delete-button {
+  padding: 7px 10px;
+  border: 1px solid #593333;
+  border-radius: 7px;
+  background: #291717;
+  color: #ff9999;
+  font-size: 11px;
+}
+
+.empty-message {
+  padding: 18px 5px;
+  color: #888;
+  font-size: 13px;
+  text-align: center;
+}
+
+.empty-message[hidden] {
+  display: none;
+}
+
+/* カレンダー */
+.calendar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.calendar-heading h2 {
+  color: var(--yellow);
+  font-size: 21px;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #444;
+  border-radius: 9px;
+  background: #222;
+  color: var(--yellow);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 9px;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
+}
+
+.calendar-weekdays span:first-child {
+  color: #ff8585;
+}
+
+.calendar-weekdays span:last-child {
+  color: #8dbbff;
+}
+
+.calendar-day {
+  position: relative;
+  min-height: 43px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: #202020;
+  color: white;
+  font-size: 13px;
+}
+
+.calendar-day:hover {
+  border-color: var(--yellow);
+}
+
+.calendar-day.today {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  font-weight: 900;
+}
+
+.calendar-day.selected {
+  background: var(--yellow);
+  color: #111;
+  font-weight: 900;
+}
+
+.calendar-day.has-todo::after {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--yellow);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.calendar-day.selected.has-todo::after {
+  background: #111;
+}
+
+.calendar-day.other-month {
+  color: #555;
+  background: #141414;
+}
+
+.calendar-legend {
+  display: flex;
+  gap: 18px;
+  margin-top: 18px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+.legend-dot,
+.legend-today {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+.legend-today {
+  border: 1px solid var(--yellow);
+  background: transparent;
+}
+
+.calendar-todo-item {
+  padding: 11px 13px;
+  border-left: 3px solid var(--yellow);
+  border-radius: 5px;
+  background: #222;
+  font-size: 13px;
+}
+
+/* タイマー */
+.timer-card {
+  padding-top: 32px;
+  padding-bottom: 32px;
+  text-align: center;
+}
+
+.timer-description,
+.game-description {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.timer-display {
+  margin: 30px 0;
+  color: var(--yellow);
+  font-size: clamp(64px, 16vw, 94px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 30px #ffe50044;
+}
+
+.timer-presets,
+.timer-actions,
+.game-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.preset-button {
+  padding: 9px 17px;
+  border: 1px solid #444;
+  border-radius: 20px;
+  background: #222;
+  color: #ccc;
+}
+
+.preset-button.active {
+  border-color: var(--yellow);
+  background: #332e00;
+  color: var(--yellow);
+}
+
+.timer-actions {
+  margin-top: 23px;
+}
+
+.timer-actions button {
+  min-width: 115px;
+}
+
+.timer-status {
+  min-height: 20px;
+  margin-top: 20px;
+  color: var(--yellow);
+  font-size: 13px;
+}
+
+/* バッティングゲーム */
+.score-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.score-board div {
+  padding: 12px 5px;
+  border: 1px solid #383300;
+  border-radius: 9px;
+  background: #211e0b;
+  text-align: center;
+}
+
+.score-board span,
+.score-board strong {
+  display: block;
+}
+
+.score-board span {
+  color: #aaa;
+  font-size: 11px;
+}
+
+.score-board strong {
+  margin-top: 5px;
+  color: var(--yellow);
+  font-size: 25px;
+}
+
+.baseball-field {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  border: 1px solid #444;
+  border-radius: 12px;
+  background: linear-gradient(#5b87a0 0 48%, #54853c 48% 100%);
+}
+
+.field-sky {
+  position: absolute;
+  top: 15px;
+  right: 35px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffe77a;
+  box-shadow: 0 0 30px #ffe77a88;
+}
+
+.field-ground {
+  position: absolute;
+  bottom: -75px;
+  left: 50%;
+  width: 260px;
+  height: 190px;
+  border: 2px solid #d8c98b;
+  border-radius: 50% 50% 0 0;
+  background: #a87942;
+  transform: translateX(-50%);
+}
+
+.pitcher,
+.batter,
+.game-ball {
+  position: absolute;
+  z-index: 2;
+  font-size: 36px;
+}
+
+.pitcher {
+  top: 48%;
+  left: 48%;
+}
+
+.batter {
+  right: 12%;
+  bottom: 24%;
+  font-size: 42px;
+}
+
+.game-ball {
+  top: 48%;
+  left: 48%;
+  opacity: 0;
+  font-size: 24px;
+  transform: translate(-50%, -50%);
+}
+
+.game-ball.pitching {
+  animation: ball-pitch .8s linear forwards;
+}
+
+.game-ball.hit {
+  animation: ball-hit .65s ease-out forwards;
+}
+
+@keyframes ball-pitch {
+  0% { left: 48%; top: 48%; opacity: 1; transform: scale(.5); }
+  100% { left: 78%; top: 65%; opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes ball-hit {
+  0% { left: 78%; top: 65%; opacity: 1; transform: scale(1.1); }
+  100% { left: 10%; top: 5%; opacity: 0; transform: scale(.6); }
+}
+
+.game-message {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  left: 12px;
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: #0009;
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.game-instruction {
+  min-height: 20px;
+  color: var(--yellow);
+  font-size: 13px;
+  text-align: center;
+}
+
+.swing-button {
+  min-width: 145px;
+}
+
+.text-button {
+  display: block;
+  margin: 17px auto 0;
+  border: 0;
+  background: transparent;
+  color: #999;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+footer {
+  padding: 18px 5px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+footer span {
+  display: block;
+  margin-top: 7px;
+  letter-spacing: 0;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 18px 11px;
+  }
+
+  .panel-card,
+  .progress-card {
+    padding: 17px;
+  }
+
+  .tab-nav {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .tab-button {
+    font-size: 11px;
+  }
+
+  .form-bottom {
+    align-items: stretch;
+  }
+
+  .form-bottom label {
+    width: 100%;
+  }
+
+  .form-bottom input,
+  .form-bottom button {
+    flex: 1 1 100%;
+  }
+
+  .progress-stats {
+    justify-content: space-between;
+    gap: 5px;
+  }
+
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-day {
+    min-height: 39px;
+  }
+}
